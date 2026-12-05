@@ -5,7 +5,7 @@ import { store } from './store.js';
 export const DEFAULT_ROSTER = [
   ['Oleg', 'adult'], ['Cara', 'adult'], ['Lena', 'adult'], ['Matt', 'adult'],
   ['Sue', 'adult'], ['Vere', 'adult'], ['Chris', 'adult'], ['Heather', 'adult'],
-  ['Tom', 'adult'], ['Vanessa', 'adult'], ['Howard', 'adult'], ['Share', 'adult'],
+  ['Tom', 'adult'], ['Vanessa', 'adult'], ['Howard', 'adult'], ['Sharen', 'adult'],
   ['Jamie', 'kid', 15], ['Lily', 'kid', 14], ['Inis', 'kid', 13], ['Leo', 'kid', 12],
   ['Alexa', 'kid', 10], ['Violet', 'kid', 10], ['Ember', 'kid', 10], ['Finn', 'kid', 10],
 ];
@@ -84,7 +84,11 @@ function finishPatch(patch, winner, s) {
 // ── Setup ────────────────────────────────────────────────────
 export async function seedIfEmpty() {
   const s = store.state;
-  if (s && s.meta) return;
+  if (s && s.meta) {
+    // One-off fix: the roster was first seeded with a typo ("Share")
+    if (s.players?.share?.name === 'Share') await store.update({ 'players/share/name': 'Sharen' });
+    return;
+  }
   const patch = {
     meta: { createdAt: store.now(), version: 1 },
     settings: { traitorCount: 3, traitorMix: 'mixed', shieldMode: 'adultkid', secretShields: true, levelScoring: true, questionTime: 20 },
