@@ -21,13 +21,10 @@ export const store = {
   get state() { return current; },
   async init() {
     if (CONFIG.firebase && CONFIG.firebase.apiKey) {
-      try {
-        impl = await firebaseImpl();
-        store.mode = 'firebase';
-        return;
-      } catch (e) {
-        console.error('Firebase failed, falling back to demo mode', e);
-      }
+      // No silent fallback: a phone quietly playing its own private game would be worse than an error.
+      impl = await firebaseImpl();
+      store.mode = 'firebase';
+      return;
     }
     impl = localImpl();
     store.mode = 'local';
@@ -55,11 +52,15 @@ async function firebaseImpl() {
   const root = `games/${CONFIG.gameCode}`;
   let offset = 0;
   db_.onValue(db_.ref(db, '.info/serverTimeOffset'), (s) => { offset = s.val() || 0; });
-  await new Promise((resolve) => {
+  await new Promise((resolve, reject) => {
     let first = true;
+    const timer = setTimeout(() => reject(new Error('Timed out connecting to the database. Check your internet connection.')), 15000);
     db_.onValue(db_.ref(db, root), (snap) => {
       emit(snap.val());
-      if (first) { first = false; resolve(); }
+      if (first) { first = false; clearTimeout(timer); resolve(); }
+    }, (err) => {
+      clearTimeout(timer);
+      reject(new Error(/permission/i.test(err.message) ? 'The database refused access. Check the Realtime Database rules (see SETUP.md).' : err.message));
     });
   });
   return {

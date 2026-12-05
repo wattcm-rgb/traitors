@@ -17,16 +17,13 @@ export const CONFIG = {
   // without deleting the old one (e.g. 'chepelin-2027').
   gameCode: 'chepelin',
 
-  firebase: null,
-  /* Example — replace null above with your own:
   firebase: {
-    apiKey: 'AIza…',
-    authDomain: 'your-project.firebaseapp.com',
-    databaseURL: 'https://your-project-default-rtdb.europe-west1.firebasedatabase.app',
-    projectId: 'your-project',
-    storageBucket: 'your-project.appspot.com',
-    messagingSenderId: '000000000000',
-    appId: '1:000000000000:web:abcdef',
+    apiKey: 'AIzaSyAQXWGzqwV2L7qQ7JeFAggLkcP9LcY-tBA',
+    authDomain: 'traitors-859ce.firebaseapp.com',
+    databaseURL: 'https://traitors-859ce-default-rtdb.europe-west1.firebasedatabase.app',
+    projectId: 'traitors-859ce',
+    storageBucket: 'traitors-859ce.firebasestorage.app',
+    messagingSenderId: '540070908318',
+    appId: '1:540070908318:web:6c34a333e4337cfc3f468f',
   },
-  */
 };
