@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Host Guide · The Traitors · Chepelin House</title>
+  <meta name="description" content="Oleg's guide to running a week of The Traitors at Chepelin House.">
+  <meta name="theme-color" content="#0c0a08">
+  <meta property="og:title" content="The Traitors · Host Guide for Oleg">
+  <meta property="og:description" content="Links, a 5-minute test run, and how each night works.">
+  <meta property="og:image" content="https://wattcm-rgb.github.io/traitors/assets/og-image.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <style>
+    :root { --bg:#0c0a08; --panel:rgba(28,22,17,.8); --line:rgba(201,164,92,.22); --line2:rgba(201,164,92,.45); --gold:#c9a45c; --hi:#f1dca0; --lo:#8a6a2f; --text:#efe6d6; --muted:#a8998a; --faint:#6f6458; --red:#c23b2e;
+      --display:'Cinzel',Georgia,serif; --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,-apple-system,sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--text); font:16px/1.6 var(--sans); -webkit-font-smoothing:antialiased;
+      background: radial-gradient(120% 60% at 50% -10%, rgba(201,164,92,.16), transparent 60%), radial-gradient(90% 50% at 100% 100%, rgba(142,27,27,.2), transparent 60%), var(--bg); background-attachment: fixed; }
+    .wrap { max-width:760px; margin:0 auto; padding:48px 20px 80px; }
+    header { text-align:center; margin-bottom:36px; }
+    .eyebrow { font:600 11px var(--sans); letter-spacing:.28em; text-transform:uppercase; color:var(--gold); margin:0 0 8px; }
+    h1 { font:700 clamp(40px,9vw,72px)/1 var(--display); letter-spacing:.08em; text-transform:uppercase; margin:6px 0 10px;
+      background:linear-gradient(180deg,var(--hi),var(--gold) 60%,var(--lo)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .lede { font:italic 500 21px/1.45 var(--serif); color:var(--muted); max-width:560px; margin:0 auto; }
+    h2 { font:600 24px/1.2 var(--display); letter-spacing:.04em; margin:0 0 6px; }
+    h3 { font:600 17px var(--display); letter-spacing:.03em; margin:0 0 4px; color:var(--hi); }
+    p { margin:.5em 0; }
+    .muted { color:var(--muted); }
+    section { margin:34px 0; }
+    .card { background:var(--panel); border-radius:16px; padding:22px; box-shadow:0 0 0 1px var(--line) inset, 0 20px 50px -24px #000; }
+    .divider { display:flex; align-items:center; gap:14px; color:var(--gold); margin:42px 0 18px; }
+    .divider span { flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--line2),transparent); }
+    .divider i { font-style:normal; font-size:8px; }
+
+    .links { display:grid; gap:12px; }
+    .link { display:grid; grid-template-columns:52px 1fr auto; align-items:center; gap:16px; padding:18px; border-radius:16px; text-decoration:none; color:var(--text);
+      background:var(--panel); box-shadow:0 0 0 1px var(--line) inset; transition:box-shadow .2s, transform .15s; }
+    .link:hover { box-shadow:0 0 0 1.5px var(--gold) inset; }
+    .link:active { transform:scale(.99); }
+    .link .ic { width:52px; height:52px; border-radius:14px; display:grid; place-items:center; background:rgba(201,164,92,.1); color:var(--gold); box-shadow:0 0 0 1px var(--line) inset; }
+    .link b { display:block; font:600 18px var(--display); letter-spacing:.04em; }
+    .link small { color:var(--muted); font-size:13.5px; }
+    .link code { display:block; color:var(--faint); font-size:12px; margin-top:2px; word-break:break-all; }
+    .link .go { color:var(--gold); font-weight:600; font-size:12px; letter-spacing:.12em; text-transform:uppercase; }
+    .link.primary { background:linear-gradient(135deg,rgba(201,164,92,.18),rgba(201,164,92,.05)); box-shadow:0 0 0 1px var(--line2) inset; }
+
+    ol.steps { list-style:none; counter-reset:s; padding:0; margin:14px 0 0; display:grid; gap:12px; }
+    ol.steps > li { counter-increment:s; position:relative; padding:16px 18px 16px 62px; border-radius:14px; background:rgba(255,255,255,.025); box-shadow:0 0 0 1px var(--line) inset; }
+    ol.steps > li::before { content:counter(s); position:absolute; left:16px; top:15px; width:32px; height:32px; border-radius:50%; display:grid; place-items:center;
+      font:700 15px var(--display); color:#1d1409; background:linear-gradient(180deg,var(--hi),var(--gold) 60%,var(--lo)); }
+    ol.steps p { margin:.2em 0 0; color:var(--muted); font-size:15px; }
+
+    .night { display:grid; gap:10px; margin-top:14px; }
+    .phase { display:grid; grid-template-columns:110px 1fr; gap:16px; padding:16px 18px; border-radius:14px; background:rgba(255,255,255,.025); box-shadow:0 0 0 1px var(--line) inset; }
+    .phase .when { font:600 11px var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--gold); padding-top:3px; }
+    .phase p { margin:.2em 0 0; color:var(--muted); font-size:15px; }
+    .phase.dark { background:rgba(142,27,27,.1); box-shadow:0 0 0 1px rgba(194,59,46,.3) inset; }
+    .phase.dark .when { color:#e0786c; }
+
+    table { width:100%; border-collapse:collapse; font-size:13.5px; margin:14px 0; }
+    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+    th { color:var(--gold); font-weight:600; font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
+    td { color:var(--muted); }
+    .scroll { overflow-x:auto; margin:0 -4px; padding:0 4px; }
+    code { font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:.88em; color:var(--hi); background:rgba(201,164,92,.08); padding:.1em .4em; border-radius:5px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; margin-top:8px; padding:12px 18px; border-radius:10px; text-decoration:none; font:600 12.5px var(--sans); letter-spacing:.08em; text-transform:uppercase;
+      color:#1d1409; background:linear-gradient(180deg,var(--hi),var(--gold) 60%,var(--lo)); box-shadow:0 10px 24px -10px rgba(201,164,92,.6); }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .tip { padding:16px 18px; border-radius:14px; background:rgba(255,255,255,.025); box-shadow:0 0 0 1px var(--line) inset; }
+    .tip p { margin:.2em 0 0; color:var(--muted); font-size:14.5px; }
+    kbd { font:600 12px var(--sans); padding:2px 7px; border-radius:5px; background:rgba(255,255,255,.08); box-shadow:0 1px 0 rgba(255,255,255,.15) inset, 0 0 0 1px var(--line); color:var(--text); }
+    .callout { padding:16px 18px; border-radius:14px; background:rgba(194,59,46,.1); box-shadow:0 0 0 1px rgba(194,59,46,.35) inset; }
+    .callout b { color:#ff9c8f; }
+    footer { text-align:center; color:var(--faint); font-size:13px; margin-top:50px; }
+    @media (max-width:560px) { .grid2 { grid-template-columns:1fr; } .phase { grid-template-columns:1fr; gap:4px; } .link { grid-template-columns:44px 1fr; } .link .go { display:none; } .link .ic { width:44px; height:44px; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <svg width="74" height="74" viewBox="0 0 64 64" aria-hidden="true" style="filter:drop-shadow(0 0 22px rgba(201,164,92,.4))"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1dca0"/><stop offset=".55" stop-color="#c9a45c"/><stop offset="1" stop-color="#8a6a2f"/></linearGradient></defs><path d="M32 3 L56 12 V30 C56 45 45 55 32 61 C19 55 8 45 8 30 V12 Z" fill="none" stroke="url(#g)" stroke-width="2.4"/><path d="M32 9 L50 16 V30 C50 41 42 49 32 54 C22 49 14 41 14 30 V16 Z" fill="rgba(142,27,27,.35)" stroke="url(#g)" stroke-width=".8"/><path d="M21 22 H43 M32 22 V46" stroke="url(#g)" stroke-width="4.2"/><path d="M27 46 H37" stroke="url(#g)" stroke-width="2"/></svg>
+    <p class="eyebrow">Chepelin House · Host Guide</p>
+    <h1>The Traitors</h1>
+    <p class="lede">Oleg — here's the app for your week of Traitors. Everyone plays on their phones, the TV does the drama, and you run it all from one screen. Clodia picks the Traitors, so even you won't know.</p>
+  </header>
+
+  <section>
+    <div class="links">
+      <a class="link primary" href="https://wattcm-rgb.github.io/traitors/#/host" target="_blank" rel="noopener">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
+        <span><b>Host console</b><small>For you — runs every step of the game</small><code>wattcm-rgb.github.io/traitors/#/host</code></span><span class="go">Open →</span>
+      </a>
+      <a class="link" href="https://wattcm-rgb.github.io/traitors/#/tv" target="_blank" rel="noopener">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M8 21h8"/></svg></span>
+        <span><b>Big screen</b><small>Open on the laptop plugged into the TV</small><code>wattcm-rgb.github.io/traitors/#/tv</code></span><span class="go">Open →</span>
+      </a>
+      <a class="link" href="https://wattcm-rgb.github.io/traitors/" target="_blank" rel="noopener">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></span>
+        <span><b>Players' link</b><small>The one to share in the WhatsApp group</small><code>wattcm-rgb.github.io/traitors/</code></span><span class="go">Open →</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="divider"><span></span><i>◆</i><span></span></div>
+
+  <section>
+    <p class="eyebrow">Have a look</p>
+    <h2>A 5-minute test run</h2>
+    <p class="muted">Try it before the holiday. Nothing you do here is permanent — you can reset at the end.</p>
+    <ol class="steps">
+      <li><h3>Open the host console on a laptop</h3><p>Look at the <b>Players</b> tab — all 20 are already in. Fix any names here (rename, add or remove) before the game starts.</p></li>
+      <li><h3>Open the big screen in another tab</h3><p>Click <b>Enter the castle</b> to switch on sound. You'll see the QR code and everyone's names.</p></li>
+      <li><h3>Open the players' link on your phone</h3><p>Tap your name. No password. On a shared phone, tap <b>Pass</b> at the top to hand it to the next person.</p></li>
+      <li><h3>Add a quiz</h3><p>Host → <b>Quizzes</b> → tap <b>+ Castle Warm-Up</b> to add a ready-made one.</p></li>
+      <li><h3>Let Clodia choose the Traitors</h3><p>Host → <b>Run the game</b>. On your phone, <b>press and hold</b> the card to see your role. Then click through a quiz question and a Round Table to get a feel for it.</p></li>
+      <li><h3>Reset</h3><p>Host → <b>Tools</b> → <b>New game</b>. Players and quizzes are kept; everything else is wiped.</p></li>
+    </ol>
+  </section>
+
+  <div class="divider"><span></span><i>◆</i><span></span></div>
+
+  <section>
+    <p class="eyebrow">Every evening</p>
+    <h2>How a night runs</h2>
+    <p class="muted">The host console always shows the next step as one big gold button. You just press it.</p>
+    <div class="night">
+      <div class="phase"><span class="when">First night</span><div><h3>The Traitors are chosen</h3><p>Clodia secretly picks 3 — at least one adult and one young player. Everyone holds to reveal their role on their phone. Traitors also see who their fellow Traitors are.</p></div></div>
+      <div class="phase"><span class="when">Evening</span><div><h3>Shield challenge</h3><p>Pick tonight's quiz. Questions show on the TV; everyone answers on their phone — faster answers score more. The best adult and best young player win a shield, told in secret. Doing charades or something else instead? Choose <b>Run a non-quiz challenge</b> and tap the winners.</p></div></div>
+      <div class="phase"><span class="when">Then</span><div><h3>Round Table</h3><p>Debate, then everyone votes on their phone. Reveal the votes one by one on the TV. The banished player's role is revealed with a drumroll. Ties go to a revote, or let Clodia decide.</p></div></div>
+      <div class="phase dark"><span class="when">Midnight</span><div><h3>The murder</h3><p>Traitors pick a victim — and a silly way to go — on their phones, and can plot in their secret Turret chat. Shielded players are safe. If a Traitor has been banished, they can recruit instead. Press <b>Dawn</b> when everyone's in bed.</p></div></div>
+      <div class="phase"><span class="when">Breakfast</span><div><h3>The reveal</h3><p>Gather everyone at the TV and tap <b>Reveal</b>. The screen spins through the faces before landing on the victim.</p></div></div>
+      <div class="phase"><span class="when">Last night</span><div><h3>Endgame &amp; finale</h3><p>When a handful remain, press <b>Go to the Endgame</b>. They vote to end the game or banish again. If everyone agrees, roles are revealed one at a time and the winners are crowned.</p></div></div>
+    </div>
+    <p class="muted" style="margin-top:14px">Anyone who's out becomes a <b>Ghost</b> — they keep playing the quizzes and can secretly guess the Traitors, so the kids never sit out.</p>
+  </section>
+
+  <div class="divider"><span></span><i>◆</i><span></span></div>
+
+  <section>
+    <p class="eyebrow">Your quizzes</p>
+    <h2>Uploading a quiz</h2>
+    <p class="muted">Write questions in Excel or Google Sheets, save as <b>CSV</b>, then drop the file into Host → <b>Quizzes</b>. One quiz per night works well — 10 to 15 questions.</p>
+    <div class="scroll"><table>
+      <tr><th>question</th><th>a</th><th>b</th><th>c</th><th>d</th><th>answer</th><th>level</th></tr>
+      <tr><td>Capital of Scotland?</td><td>Glasgow</td><td>Edinburgh</td><td>Aberdeen</td><td>Dundee</td><td>B</td><td>all</td></tr>
+      <tr><td>Legs on a spider?</td><td>6</td><td>8</td><td>10</td><td>12</td><td>B</td><td>kid</td></tr>
+      <tr><td>Berlin Wall fell in?</td><td>1987</td><td>1989</td><td>1991</td><td>1993</td><td>B</td><td>adult</td></tr>
+    </table></div>
+    <div class="grid2">
+      <div class="tip"><h3>answer</h3><p>The letter A–D of the right option.</p></div>
+      <div class="tip"><h3>level</h3><p><code>all</code>, <code>kid</code> or <code>adult</code>. Kid questions only score for the young players, adult ones only for adults — keeps it fair.</p></div>
+      <div class="tip"><h3>Optional extras</h3><p><code>category</code> shows a label on screen; <code>time</code> sets seconds to answer (default 20). Leave c/d blank for true/false.</p></div>
+      <div class="tip"><h3>Template</h3><p>Start from the ready-made file.</p><a class="btn" href="quizzes/template.csv" download="traitors-quiz-template.csv">Download template</a></div>
+    </div>
+  </section>
+
+  <div class="divider"><span></span><i>◆</i><span></span></div>
+
+  <section>
+    <p class="eyebrow">Good to know</p>
+    <h2>Tips</h2>
+    <div class="grid2" style="margin-top:14px">
+      <div class="tip"><h3>Run it from the TV</h3><p>On the big screen press <kbd>H</kbd> for the host controls and <kbd>Space</kbd> for the next step — a presentation clicker works too. <kbd>F</kbd> for full screen.</p></div>
+      <div class="tip"><h3>You can play too</h3><p>The host console never shows who the Traitors are. Even if you're murdered, you keep hosting.</p></div>
+      <div class="tip"><h3>Nothing gets lost</h3><p>Everything is saved live. Phones can be closed, refreshed or run out of battery — just reopen the link.</p></div>
+      <div class="tip"><h3>Keep kids out</h3><p>Host → <b>Settings</b> → set a <b>Host PIN</b> so nobody else can open the console.</p></div>
+      <div class="tip"><h3>Change the rules</h3><p>Settings lets you change the number of Traitors, who can be one, how many shields, and seconds per question.</p></div>
+      <div class="tip"><h3>Made a mistake?</h3><p>Players tab → <b>Revive</b> brings someone back. Tools → <b>Show roles</b> is there for emergencies only.</p></div>
+    </div>
+    <div class="callout" style="margin-top:14px"><b>No passwords, by design.</b> Anyone could tap anyone's name — so remind everyone it runs on the honour system, and to check their role with nobody looking over their shoulder.</div>
+  </section>
+
+  <footer>Built for Chepelin House · questions to Chris</footer>
+</div>
+</body>
+</html>

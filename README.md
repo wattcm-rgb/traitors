@@ -4,7 +4,8 @@ A week-long, family-friendly game of **The Traitors** for 20 players (12 adults,
 
 **Play:** https://wattcm-rgb.github.io/traitors/
 **Host console:** https://wattcm-rgb.github.io/traitors/#/host
-**Big screen (TV):** https://wattcm-rgb.github.io/traitors/#/tv
+**Big screen (TV):** https://wattcm-rgb.github.io/traitors/#/tv  
+**Host guide:** https://wattcm-rgb.github.io/traitors/guide.html
 
 ![Big screen lobby](docs/tv-lobby.jpg)
 
